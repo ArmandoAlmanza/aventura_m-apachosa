@@ -1,0 +1,40 @@
+---
+import Viaje from "../components/Viaje.astro";
+import Calendario from "../components/Calendario.astro";
+import Requisitos from "../components/Requisitos.astro";
+import PlanViaje from "../components/PlanViaje.astro";
+import Layout from "../layouts/Layout.astro";
+import amor_mapachoso from "/public/amor_mapachoso.jpg"
+---
+
+<Layout>
+    <div class="container">
+        <main class="main_container">
+            <section class="section active">
+                <div>
+                    <h1>Viaje Mapachoso 🦝</h1>
+					<img src={amor_mapachoso.src} alt="amor mapachoso">
+                </div>
+            </section>
+
+            <section class="section">
+                <Viaje />
+            </section>
+
+            <section class="section">
+                <h2>Qué día nos iremos?</h2>
+				<Calendario />
+            </section>
+
+            <section class="section">
+                <h2>¿Que vamos a necesitar?</h2>
+				<Requisitos />
+            </section>
+
+            <section class="section section--big">
+                <h2>Plan de viaje</h2>
+                <PlanViaje />
+            </section>
+        </main>
+    </div>
+</Layout>
