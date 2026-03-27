@@ -1,0 +1,159 @@
+---
+const dias = [
+    "",
+    "",
+    0, // espacios porque octubre 2026 empieza en jueves
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+];
+
+const inicio = 0;
+const fin = 14;
+---
+
+<div class="calendar_container">
+    <div style="display: grid; gap:1.2rem;">
+        <p>
+            Se tiene planeado y contemplado el irnos del día 30 de septiembre al
+            14 de octubre
+        </p>
+        <p>
+            Esto teniendo en cuenta nuestro aniversario el día 7 de octubre. Así
+            que podremos celebrar nuestro aniversario número 3 en la bella
+            italia comiendo autentica comida italiana
+        </p>
+    </div>
+    <div class="calendar">
+        <h2 class="month">Octubre 2026</h2>
+
+        <div class="weekdays">
+            <span>L</span>
+            <span>M</span>
+            <span>M</span>
+            <span>J</span>
+            <span>V</span>
+            <span>S</span>
+            <span>D</span>
+        </div>
+
+        <div class="grid">
+            {
+                dias.map((dia) => (
+                    <div
+                        class={`day 
+          ${typeof dia === "number" && dia >= inicio && dia <= fin ? "selected" : ""}
+          ${dia === 0 ? "start" : ""}
+          ${dia === 14 ? "end" : ""}
+        `}
+                    >
+                        {dia}
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .calendar_container {
+        display: grid;
+        gap: 1.5rem;
+        justify-items: center;
+    }
+    .calendar {
+        width: 100%;
+        margin: 0 auto;
+        max-width: 320px;
+        padding: 16px;
+        border-radius: 16px;
+        background: #151821;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .month {
+        text-align: center;
+        margin-bottom: 16px;
+        font-size: 1.4rem;
+    }
+
+    .weekdays {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        margin-bottom: 8px;
+        font-size: 0.8rem;
+        opacity: 0.6;
+        text-align: center;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+    }
+
+    .day {
+        aspect-ratio: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        border-radius: 8px;
+        font-size: 0.9rem;
+
+        background: transparent;
+        color: #e6e6e6;
+    }
+
+    /* rango seleccionado */
+    .day.selected {
+        background: #2f6df6;
+        color: white;
+    }
+
+    /* inicio del rango */
+    .day.start {
+        border-top-left-radius: 50%;
+        border-bottom-left-radius: 50%;
+    }
+
+    /* fin del rango */
+    .day.end {
+        border-top-right-radius: 50%;
+        border-bottom-right-radius: 50%;
+    }
+
+    @media (min-width: 768px) {
+        .calendar {
+            margin: 0;
+        }
+    }
+</style>

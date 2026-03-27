@@ -1,0 +1,67 @@
+---
+const cards = [
+    {
+        header: "Pasaporte",
+        info: "Necesitamos sacar nuestros pasaportes y que tengan vigencia de 6 meses desde el viaje, es decir, que caduquen el 3 de abril del 2027",
+    },
+    {
+        header: "Itinerario de viaje",
+        info: "Este es el principal motivo de plantear tan bien esta pequeña gran aventura mapachosa ya que debemos tener una idea general de donde nos hospedaremos y que haremos.",
+    },
+    {
+        header: "Boletos de Ida y Vuelta",
+        info: "Debemos presentar nuestro boletos de ida y vuelta para poder entrar al país",
+    },
+    {
+        header: "Seguro medico de viaje",
+        info: "No se si SEDENA en el seguro que te dan entre uno de viaje, en caso que no, yo me encargo de buscar la manera de añadirte al mío o en su defecto contratarlo para el viaje.",
+    },
+];
+---
+
+<div>
+    <main class="cards_container">
+        {
+            cards.map((card) => (
+                <article class="card">
+                    <header class="card_header">
+                        <h2>{card.header}</h2>
+                    </header>
+                    <section class="card_text">
+                        <p>{card.info}</p>
+                    </section>
+                </article>
+            ))
+        }
+    </main>
+</div>
+
+<style>
+    .cards_container {
+        display: grid;
+        gap: 1rem;
+    }
+    .card {
+        padding: 15px 20px;
+        color: #000;
+        background-color: #ffff;
+        border-radius: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+		box-shadow: 3px 3px 4px 4px #ccc;
+    }
+
+    @media (min-width: 768px) {
+        .cards_container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        div {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            align-content: center;
+            width: 50%;
+        }
+    }
+</style>
